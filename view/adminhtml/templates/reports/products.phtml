@@ -1,0 +1,39 @@
+<?php
+/** @var \Beehexa\HexaSyncMetrics\Block\Adminhtml\Reports\Index $block */
+$metrics = $block->getProductMetrics();
+?>
+
+<div class="admin__page-section">
+    <div class="admin__page-section-title"><span class="title">Product Reports</span></div>
+    <table class="data-grid">
+        <thead>
+        <tr>
+            <th>Metric</th>
+            <th>Value</th>
+            <th>Meaning</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr id="products-negative-qty">
+            <td>Products with negative qty</td>
+            <td><?= (int)$metrics['negative_qty'] ?></td>
+            <td>Inventory mismatch where stock quantity dropped below 0.</td>
+        </tr>
+        <tr id="products-duplicate-sku">
+            <td>Duplicate SKU records</td>
+            <td><?= (int)$metrics['duplicate_sku'] ?></td>
+            <td>Data integrity issue that can break sync and indexing.</td>
+        </tr>
+        <tr id="products-negative-price">
+            <td>Products with negative price</td>
+            <td><?= (int)$metrics['negative_price'] ?></td>
+            <td>Pricing issue that can lead to checkout anomalies.</td>
+        </tr>
+        <tr id="products-oversold-risk">
+            <td>Products at oversold risk</td>
+            <td><?= (int)$metrics['oversold_risk'] ?></td>
+            <td>Items where available qty is too close to minimum sale qty.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,109 @@
+<?php
+/** @var \Beehexa\HexaSyncMetrics\Block\Adminhtml\Reports\Index $block */
+$metrics = $block->getSyncMetrics();
+$statusSummary = $block->getTaskStatusSummary(24);
+$topErrors = $block->getTopErrorMessages(10);
+$topProfiles = $block->getTopFailedProfiles(10);
+$topActions = $block->getTopFailedActionTypes(10);
+$topTaskNames = $block->getTopFailedTaskNames(10);
+$retryDistribution = $block->getRetryDistribution();
+$recentFailed = $block->getRecentFailedTasks(10);
+?>
+
+<div class="admin__page-section">
+    <div class="admin__page-section-title"><span class="title">Sync Reports (based on `beehexa_hexasync_log`)</span></div>
+
+    <div style="display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:12px;margin-bottom:16px;">
+        <div class="admin__fieldset" style="border:1px solid #d6d6d6;padding:10px;background:#fff;"><strong><?= (int)$metrics['errors_24h'] ?></strong><br/>Errors (24h)</div>
+        <div class="admin__fieldset" style="border:1px solid #d6d6d6;padding:10px;background:#fff;"><strong><?= (int)$metrics['pending_tasks'] ?></strong><br/>Pending tasks</div>
+        <div class="admin__fieldset" style="border:1px solid #d6d6d6;padding:10px;background:#fff;"><strong><?= (int)$metrics['failed_tasks'] ?></strong><br/>Failed tasks</div>
+        <div class="admin__fieldset" style="border:1px solid #d6d6d6;padding:10px;background:#fff;"><strong><?= $block->escapeHtml((string)$metrics['success_rate']) ?>%</strong><br/>Success rate</div>
+        <div class="admin__fieldset" style="border:1px solid #d6d6d6;padding:10px;background:#fff;"><strong><?= (int)$metrics['high_retry_tasks'] ?></strong><br/>Retry &gt; 3</div>
+        <div class="admin__fieldset" style="border:1px solid #d6d6d6;padding:10px;background:#fff;"><strong><?= (int)$metrics['stale_pending_2h'] ?></strong><br/>Pending &gt; 2h</div>
+        <div class="admin__fieldset" style="border:1px solid #d6d6d6;padding:10px;background:#fff;"><strong><?= (int)$metrics['stale_pending_24h'] ?></strong><br/>Pending &gt; 24h</div>
+        <div class="admin__fieldset" style="border:1px solid #d6d6d6;padding:10px;background:#fff;"><strong><?= (int)$metrics['total_logs_24h'] ?></strong><br/>Log volume (24h)</div>
+        <div class="admin__fieldset" style="border:1px solid #d6d6d6;padding:10px;background:#fff;"><strong><?= (int)($metrics['missing_task_id_logs_24h'] ?? 0) ?></strong><br/>Missing Task ID logs (24h)</div>
+    </div>
+
+    <h3 id="task-status-breakdown">Task Status Breakdown (24h)</h3>
+    <table class="data-grid" style="margin-bottom:16px;">
+        <thead><tr><th>Status</th><th>Count</th></tr></thead>
+        <tbody>
+        <?php foreach ($statusSummary as $row): ?>
+            <tr>
+                <td><?= $block->escapeHtml((string)($row['task_status'] ?: 'unknown')) ?></td>
+                <td><?= (int)($row['count'] ?? 0) ?></td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+
+    <h3 id="top-error-messages">Top Error Messages</h3>
+    <table class="data-grid" style="margin-bottom:16px;">
+        <thead><tr><th>Error</th><th>Count</th></tr></thead>
+        <tbody>
+        <?php foreach ($topErrors as $row): ?>
+            <tr><td><?= $block->escapeHtml((string)($row['error'] ?? '')) ?></td><td><?= (int)($row['count'] ?? 0) ?></td></tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+
+    <h3 id="top-failed-profiles">Top Failed Profiles</h3>
+    <table class="data-grid" style="margin-bottom:16px;">
+        <thead><tr><th>Profile</th><th>Failures</th></tr></thead>
+        <tbody>
+        <?php foreach ($topProfiles as $row): ?>
+            <tr><td><?= $block->escapeHtml((string)($row['profile_name'] ?: 'unknown')) ?></td><td><?= (int)($row['count'] ?? 0) ?></td></tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+
+    <h3 id="top-failed-action-types">Top Failed Action Types</h3>
+    <table class="data-grid" style="margin-bottom:16px;">
+        <thead><tr><th>Action Type</th><th>Failures</th></tr></thead>
+        <tbody>
+        <?php foreach ($topActions as $row): ?>
+            <tr><td><?= $block->escapeHtml((string)($row['action_type'] ?: 'unknown')) ?></td><td><?= (int)($row['count'] ?? 0) ?></td></tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+
+    <h3 id="top-failed-task-names">Top Failed Task Names</h3>
+    <table class="data-grid" style="margin-bottom:16px;">
+        <thead><tr><th>Task Name</th><th>Failures</th></tr></thead>
+        <tbody>
+        <?php foreach ($topTaskNames as $row): ?>
+            <tr><td><?= $block->escapeHtml((string)($row['task_name'] ?: 'unknown')) ?></td><td><?= (int)($row['count'] ?? 0) ?></td></tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+
+    <h3 id="retry-distribution">Retry Distribution</h3>
+    <table class="data-grid" style="margin-bottom:16px;">
+        <thead><tr><th>Retry Bucket</th><th>Rows</th></tr></thead>
+        <tbody>
+        <?php foreach ($retryDistribution as $row): ?>
+            <tr><td><?= $block->escapeHtml((string)($row['retry_bucket'] ?? 'unknown')) ?></td><td><?= (int)($row['count'] ?? 0) ?></td></tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+
+    <h3 id="recent-failed-tasks">Recent Failed Tasks</h3>
+    <table class="data-grid">
+        <thead><tr><th>Task ID</th><th>Task Name</th><th>Profile</th><th>Action</th><th>Retry</th><th>Error</th><th>Created At</th></tr></thead>
+        <tbody>
+        <?php foreach ($recentFailed as $row): ?>
+            <tr>
+                <td><?= $block->escapeHtml((string)($row['task_id'] ?? '')) ?></td>
+                <td><?= $block->escapeHtml((string)($row['task_name'] ?? '')) ?></td>
+                <td><?= $block->escapeHtml((string)($row['profile_name'] ?? '')) ?></td>
+                <td><?= $block->escapeHtml((string)($row['action_type'] ?? '')) ?></td>
+                <td><?= (int)($row['retry_count'] ?? 0) ?></td>
+                <td><?= $block->escapeHtml((string)($row['error'] ?? '')) ?></td>
+                <td><?= $block->escapeHtml((string)($row['created_at'] ?? '')) ?></td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+</div>
+

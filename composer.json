@@ -1,0 +1,24 @@
+{
+    "name": "beehexacorp/module-hexasync-metrics",
+    "description": "HexaSync Metrics Dashboard - Monitor system health and sync issues",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": [
+        "OSL-3.0",
+        "AFL-3.0"
+    ],
+    "require": {
+        "php": "~8.1 || ~8.2 || ~8.3",
+        "magento/framework": ">=102",
+        "beehexacorp/module-hexa-sync": ">=25.1"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Beehexa\\HexaSyncMetrics\\": ""
+        }
+    }
+}
+

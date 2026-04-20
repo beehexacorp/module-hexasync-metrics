@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/config.xsd">
+    <default>
+        <beehexa_hexasync_metrics>
+            <general>
+                <enabled>1</enabled>
+            </general>
+            <thresholds>
+                <orders_incomplete_warn>20</orders_incomplete_warn>
+                <orders_incomplete_critical>100</orders_incomplete_critical>
+                <orders_unsynced_warn>5</orders_unsynced_warn>
+                <orders_unsynced_critical>20</orders_unsynced_critical>
+                <orders_old_incomplete_warn>1</orders_old_incomplete_warn>
+                <orders_old_incomplete_critical>10</orders_old_incomplete_critical>
+
+                <products_negative_qty_warn>1</products_negative_qty_warn>
+                <products_negative_qty_critical>5</products_negative_qty_critical>
+                <products_duplicate_sku_warn>1</products_duplicate_sku_warn>
+                <products_duplicate_sku_critical>3</products_duplicate_sku_critical>
+                <products_negative_price_warn>1</products_negative_price_warn>
+                <products_negative_price_critical>3</products_negative_price_critical>
+                <products_oversold_risk_warn>5</products_oversold_risk_warn>
+                <products_oversold_risk_critical>20</products_oversold_risk_critical>
+
+                <sync_errors_24h_warn>5</sync_errors_24h_warn>
+                <sync_errors_24h_critical>25</sync_errors_24h_critical>
+                <sync_pending_tasks_warn>10</sync_pending_tasks_warn>
+                <sync_pending_tasks_critical>50</sync_pending_tasks_critical>
+                <sync_failed_tasks_warn>5</sync_failed_tasks_warn>
+                <sync_failed_tasks_critical>20</sync_failed_tasks_critical>
+                <sync_high_retry_tasks_warn>2</sync_high_retry_tasks_warn>
+                <sync_high_retry_tasks_critical>10</sync_high_retry_tasks_critical>
+                <sync_success_rate_warn>95</sync_success_rate_warn>
+                <sync_success_rate_critical>85</sync_success_rate_critical>
+            </thresholds>
+        </beehexa_hexasync_metrics>
+    </default>
+</config>
+

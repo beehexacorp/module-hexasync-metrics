@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="Beehexa_HexaSyncMetrics::beehexa_hexasync_metrics" title="HexaSync Metrics" sortOrder="60">
+                    <resource id="Beehexa_HexaSyncMetrics::dashboard" title="Dashboard" sortOrder="10"/>
+                    <resource id="Beehexa_HexaSyncMetrics::reports" title="Reports" sortOrder="20"/>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>
+

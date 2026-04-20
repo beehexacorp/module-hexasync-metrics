@@ -1,0 +1,35 @@
+<?php
+/** @var \Beehexa\HexaSyncMetrics\Block\Adminhtml\Reports\Index $block */
+$metrics = $block->getOrderMetrics();
+?>
+
+<div class="admin__page-section">
+    <div class="admin__page-section-title"><span class="title">Order Reports</span></div>
+    <table class="data-grid">
+        <thead>
+        <tr>
+            <th>Metric</th>
+            <th>Value</th>
+            <th>Meaning</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr id="orders-not-completed">
+            <td>Orders not completed</td>
+            <td><?= (int)$metrics['incomplete'] ?></td>
+            <td>Pending or processing orders that still require fulfillment.</td>
+        </tr>
+        <tr id="orders-not-synced">
+            <td>Orders not synced</td>
+            <td><?= (int)$metrics['unsynced'] ?></td>
+            <td>Orders not found with successful sync log in `beehexa_hexasync_log`.</td>
+        </tr>
+        <tr id="orders-open-over-3-months">
+            <td>Orders open over 3 months</td>
+            <td><?= (int)$metrics['old_incomplete'] ?></td>
+            <td>Long-running orders that should be investigated for stuck workflows.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+

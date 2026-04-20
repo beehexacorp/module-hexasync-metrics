@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Beehexa_HexaSyncMetrics::beehexa_hexasync_metrics"
+             title="HexaSync Metrics"
+             module="Beehexa_HexaSyncMetrics"
+             sortOrder="60"
+             action="beehexa_hexasync_metrics/dashboard/index"
+             resource="Beehexa_HexaSyncMetrics::beehexa_hexasync_metrics"/>
+
+        <add id="Beehexa_HexaSyncMetrics::dashboard"
+             title="Dashboard"
+             module="Beehexa_HexaSyncMetrics"
+             sortOrder="10"
+             parent="Beehexa_HexaSyncMetrics::beehexa_hexasync_metrics"
+             action="beehexa_hexasync_metrics/dashboard/index"
+             resource="Beehexa_HexaSyncMetrics::dashboard"/>
+
+        <add id="Beehexa_HexaSyncMetrics::reports_orders"
+             title="Order Reports"
+             module="Beehexa_HexaSyncMetrics"
+             sortOrder="20"
+             parent="Beehexa_HexaSyncMetrics::beehexa_hexasync_metrics"
+             action="beehexa_hexasync_metrics/reports/orders"
+             resource="Beehexa_HexaSyncMetrics::reports"/>
+
+        <add id="Beehexa_HexaSyncMetrics::reports_products"
+             title="Product Reports"
+             module="Beehexa_HexaSyncMetrics"
+             sortOrder="30"
+             parent="Beehexa_HexaSyncMetrics::beehexa_hexasync_metrics"
+             action="beehexa_hexasync_metrics/reports/products"
+             resource="Beehexa_HexaSyncMetrics::reports"/>
+
+        <add id="Beehexa_HexaSyncMetrics::reports_sync"
+             title="Sync Reports"
+             module="Beehexa_HexaSyncMetrics"
+             sortOrder="40"
+             parent="Beehexa_HexaSyncMetrics::beehexa_hexasync_metrics"
+             action="beehexa_hexasync_metrics/reports/sync"
+             resource="Beehexa_HexaSyncMetrics::reports"/>
+    </menu>
+</config>
+

@@ -1,0 +1,82 @@
+<?php
+/** @var \Beehexa\HexaSyncMetrics\Block\Adminhtml\Dashboard\Index $block */
+$cards = $block->getDashboardCards();
+$trend7 = $block->getCardTrends($cards, 7);
+$trend30 = $block->getCardTrends($cards, 30);
+$topErrors = $block->getTopErrorMessages(5);
+
+$severityColor = [
+    'ok' => ['bg' => '#edf7ed', 'border' => '#2e7d32'],
+    'warning' => ['bg' => '#fff8e1', 'border' => '#ed6c02'],
+    'critical' => ['bg' => '#fdecea', 'border' => '#d32f2f'],
+];
+?>
+
+<div class="admin__page-section">
+    <div class="admin__page-section-title">
+        <span class="title">HexaSync Metrics Dashboard</span>
+    </div>
+
+    <div class="admin__fieldset-note" style="margin-bottom:12px;">
+        Color meaning: green = healthy, orange = warning, red = critical. Click any card to drill down.
+        <br/>Trend direction: ↑ increasing, ↓ decreasing, → no change.
+    </div>
+
+    <div class="admin__page-section-item" style="display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:12px;">
+        <?php foreach ($cards as $card): ?>
+            <?php
+            $severity = (string)($card['severity'] ?? 'ok');
+            $style = $severityColor[$severity] ?? $severityColor['ok'];
+            $trend7Item = $trend7[$card['code']] ?? ['delta' => null];
+            $trend30Item = $trend30[$card['code']] ?? ['delta' => null];
+            $isPercent = (bool)($card['is_percent'] ?? false);
+            $displayValue = $isPercent ? round((float)$card['value'], 2) . '%' : (string)(int)$card['value'];
+            $sparkBars = $block->getSparklineBars($trend30Item, 12);
+            $trend7Delta = (float)($trend7Item['delta'] ?? 0);
+            $trend7Dir = $trend7Delta > 0.01 ? '↑' : ($trend7Delta < -0.01 ? '↓' : '→');
+            $trend7Color = $trend7Delta > 0.01 ? '#d32f2f' : ($trend7Delta < -0.01 ? '#2e7d32' : '#666');
+            ?>
+            <a href="<?= $block->escapeUrl((string)$card['url']) ?>"
+               style="text-decoration:none;color:inherit;border:1px solid <?= $block->escapeHtmlAttr($style['border']) ?>;background:<?= $block->escapeHtmlAttr($style['bg']) ?>;padding:12px;border-radius:4px;display:block;">
+                <div style="font-size:12px;opacity:.8;margin-bottom:6px;"><?= $block->escapeHtml((string)$card['code']) ?></div>
+                <div style="font-size:14px;margin-bottom:8px;"><?= $block->escapeHtml((string)$card['label']) ?></div>
+                <div style="font-size:26px;font-weight:700;margin-bottom:8px;"><?= $block->escapeHtml($displayValue) ?></div>
+                <div style="font-size:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                    <span style="color:<?= $block->escapeHtmlAttr($trend7Color) ?>;font-weight:700;font-size:14px;"><?= $block->escapeHtml($trend7Dir) ?></span>
+                    <span>7d: <?= $block->escapeHtml($block->formatTrendBadge($trend7Item, $isPercent)) ?></span>
+                    <span>30d: <?= $block->escapeHtml($block->formatTrendBadge($trend30Item, $isPercent)) ?></span>
+                </div>
+                <?php if ($sparkBars): ?>
+                    <div style="margin-top:8px;height:32px;display:flex;align-items:flex-end;gap:2px;">
+                        <?php foreach ($sparkBars as $bar): ?>
+                            <span title="<?= $block->escapeHtmlAttr((string)round((float)$bar['value'], 2)) ?>"
+                                  style="display:inline-block;width:6px;height:<?= (int)$bar['height'] ?>%;background:<?= $block->escapeHtmlAttr($style['border']) ?>;opacity:0.75;border-radius:2px;"></span>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+            </a>
+        <?php endforeach; ?>
+    </div>
+
+    <div class="admin__page-section-item" style="margin-top:16px;">
+        <h3>Top Sync Errors</h3>
+        <?php if (!$topErrors): ?>
+            <p>No errors found.</p>
+        <?php else: ?>
+            <table class="data-grid">
+                <thead>
+                <tr><th>Error Message</th><th>Count</th></tr>
+                </thead>
+                <tbody>
+                <?php foreach ($topErrors as $row): ?>
+                    <tr>
+                        <td><?= $block->escapeHtml((string)($row['error'] ?? '')) ?></td>
+                        <td><?= (int)($row['count'] ?? 0) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        <?php endif; ?>
+    </div>
+</div>
+

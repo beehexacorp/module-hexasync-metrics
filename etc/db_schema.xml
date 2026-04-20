@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="beehexa_hexasync_metric_snapshot" resource="default" engine="innodb" comment="HexaSync Metrics Snapshot">
+        <column xsi:type="int" name="snapshot_id" padding="10" unsigned="true" nullable="false" identity="true" comment="Snapshot ID"/>
+        <column xsi:type="date" name="snapshot_date" nullable="false" comment="Snapshot Date"/>
+        <column xsi:type="varchar" name="metric_code" length="128" nullable="false" comment="Metric Code"/>
+        <column xsi:type="decimal" name="metric_value" scale="4" precision="20" nullable="false" default="0" comment="Metric Value"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="snapshot_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="BEEHEXA_HEXASYNC_METRIC_SNAPSHOT_DATE_CODE_UNQ">
+            <column name="snapshot_date"/>
+            <column name="metric_code"/>
+        </constraint>
+
+        <index referenceId="BEEHEXA_HEXASYNC_METRIC_SNAPSHOT_DATE_IDX" indexType="btree">
+            <column name="snapshot_date"/>
+        </index>
+        <index referenceId="BEEHEXA_HEXASYNC_METRIC_SNAPSHOT_CODE_IDX" indexType="btree">
+            <column name="metric_code"/>
+        </index>
+    </table>
+</schema>
+

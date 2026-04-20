@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="beehexa_hexasync_metrics" translate="label" sortOrder="950" showInDefault="1" showInWebsite="1" showInStore="0">
+            <label>HexaSync Metrics</label>
+            <tab>general</tab>
+            <resource>Beehexa_HexaSyncMetrics::dashboard</resource>
+
+            <group id="thresholds" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>Dashboard Thresholds</label>
+
+                <field id="orders_incomplete_warn" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0"><label>Orders Not Completed - Warning Threshold</label></field>
+                <field id="orders_incomplete_critical" translate="label" type="text" sortOrder="11" showInDefault="1" showInWebsite="1" showInStore="0"><label>Orders Not Completed - Critical Threshold</label></field>
+
+                <field id="orders_unsynced_warn" translate="label" type="text" sortOrder="12" showInDefault="1" showInWebsite="1" showInStore="0"><label>Orders Not Synced - Warning Threshold</label></field>
+                <field id="orders_unsynced_critical" translate="label" type="text" sortOrder="13" showInDefault="1" showInWebsite="1" showInStore="0"><label>Orders Not Synced - Critical Threshold</label></field>
+
+                <field id="orders_old_incomplete_warn" translate="label" type="text" sortOrder="14" showInDefault="1" showInWebsite="1" showInStore="0"><label>Orders Open &gt; 3 Months - Warning Threshold</label></field>
+                <field id="orders_old_incomplete_critical" translate="label" type="text" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="0"><label>Orders Open &gt; 3 Months - Critical Threshold</label></field>
+
+                <field id="products_negative_qty_warn" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0"><label>Products Negative Qty - Warning Threshold</label></field>
+                <field id="products_negative_qty_critical" translate="label" type="text" sortOrder="21" showInDefault="1" showInWebsite="1" showInStore="0"><label>Products Negative Qty - Critical Threshold</label></field>
+
+                <field id="products_duplicate_sku_warn" translate="label" type="text" sortOrder="22" showInDefault="1" showInWebsite="1" showInStore="0"><label>Products Duplicate SKU - Warning Threshold</label></field>
+                <field id="products_duplicate_sku_critical" translate="label" type="text" sortOrder="23" showInDefault="1" showInWebsite="1" showInStore="0"><label>Products Duplicate SKU - Critical Threshold</label></field>
+
+                <field id="products_negative_price_warn" translate="label" type="text" sortOrder="24" showInDefault="1" showInWebsite="1" showInStore="0"><label>Products Negative Price - Warning Threshold</label></field>
+                <field id="products_negative_price_critical" translate="label" type="text" sortOrder="25" showInDefault="1" showInWebsite="1" showInStore="0"><label>Products Negative Price - Critical Threshold</label></field>
+
+                <field id="products_oversold_risk_warn" translate="label" type="text" sortOrder="26" showInDefault="1" showInWebsite="1" showInStore="0"><label>Products Oversold Risk - Warning Threshold</label></field>
+                <field id="products_oversold_risk_critical" translate="label" type="text" sortOrder="27" showInDefault="1" showInWebsite="1" showInStore="0"><label>Products Oversold Risk - Critical Threshold</label></field>
+
+                <field id="sync_errors_24h_warn" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0"><label>Sync Errors 24h - Warning Threshold</label></field>
+                <field id="sync_errors_24h_critical" translate="label" type="text" sortOrder="31" showInDefault="1" showInWebsite="1" showInStore="0"><label>Sync Errors 24h - Critical Threshold</label></field>
+
+                <field id="sync_pending_tasks_warn" translate="label" type="text" sortOrder="32" showInDefault="1" showInWebsite="1" showInStore="0"><label>Pending Sync Tasks - Warning Threshold</label></field>
+                <field id="sync_pending_tasks_critical" translate="label" type="text" sortOrder="33" showInDefault="1" showInWebsite="1" showInStore="0"><label>Pending Sync Tasks - Critical Threshold</label></field>
+
+                <field id="sync_failed_tasks_warn" translate="label" type="text" sortOrder="34" showInDefault="1" showInWebsite="1" showInStore="0"><label>Failed Sync Tasks - Warning Threshold</label></field>
+                <field id="sync_failed_tasks_critical" translate="label" type="text" sortOrder="35" showInDefault="1" showInWebsite="1" showInStore="0"><label>Failed Sync Tasks - Critical Threshold</label></field>
+
+                <field id="sync_high_retry_tasks_warn" translate="label" type="text" sortOrder="36" showInDefault="1" showInWebsite="1" showInStore="0"><label>High Retry Tasks - Warning Threshold</label></field>
+                <field id="sync_high_retry_tasks_critical" translate="label" type="text" sortOrder="37" showInDefault="1" showInWebsite="1" showInStore="0"><label>High Retry Tasks - Critical Threshold</label></field>
+
+                <field id="sync_success_rate_warn" translate="label" type="text" sortOrder="38" showInDefault="1" showInWebsite="1" showInStore="0"><label>Success Rate (%) - Warning Threshold (Lower Bound)</label></field>
+                <field id="sync_success_rate_critical" translate="label" type="text" sortOrder="39" showInDefault="1" showInWebsite="1" showInStore="0"><label>Success Rate (%) - Critical Threshold (Lower Bound)</label></field>
+            </group>
+        </section>
+    </system>
+</config>
+
