@@ -5,16 +5,16 @@
              title="HexaSync Metrics"
              module="Beehexa_HexaSyncMetrics"
              sortOrder="60"
-             action="beehexa_hexasync_metrics/dashboard/index"
+             parent="Beehexa_Base::top_level"
              resource="Beehexa_HexaSyncMetrics::beehexa_hexasync_metrics"/>
 
-        <add id="Beehexa_HexaSyncMetrics::dashboard"
+        <add id="Beehexa_HexaSyncMetrics::hs_dashboard"
              title="Dashboard"
              module="Beehexa_HexaSyncMetrics"
              sortOrder="10"
              parent="Beehexa_HexaSyncMetrics::beehexa_hexasync_metrics"
              action="beehexa_hexasync_metrics/dashboard/index"
-             resource="Beehexa_HexaSyncMetrics::dashboard"/>
+             resource="Beehexa_HexaSyncMetrics::hs_dashboard"/>
 
         <add id="Beehexa_HexaSyncMetrics::reports_orders"
              title="Order Reports"

@@ -4,7 +4,7 @@
         <resources>
             <resource id="Magento_Backend::admin">
                 <resource id="Beehexa_HexaSyncMetrics::beehexa_hexasync_metrics" title="HexaSync Metrics" sortOrder="60">
-                    <resource id="Beehexa_HexaSyncMetrics::dashboard" title="Dashboard" sortOrder="10"/>
+                    <resource id="Beehexa_HexaSyncMetrics::hs_dashboard" title="Dashboard" sortOrder="10"/>
                     <resource id="Beehexa_HexaSyncMetrics::reports" title="Reports" sortOrder="20"/>
                 </resource>
             </resource>
