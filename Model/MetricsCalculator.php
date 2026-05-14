@@ -57,6 +57,11 @@ class MetricsCalculator
         return $this->orderMetrics->getIncompleteOrdersCount();
     }
 
+    public function getIncompleteOrdersDetails(int $limit = 50): array
+    {
+        return $this->orderMetrics->getIncompleteOrdersDetails($limit);
+    }
+
     public function getUnsyncedOrdersCount(): int
     {
         return $this->orderMetrics->getUnsyncedOrdersCount();

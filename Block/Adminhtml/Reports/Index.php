@@ -33,6 +33,16 @@ class Index extends Template
         ];
     }
 
+    public function getIncompleteOrdersDetails(int $limit = 50): array
+    {
+        return $this->metricsCalculator->getIncompleteOrdersDetails($limit);
+    }
+
+    public function getOrderViewUrl(int $orderId): string
+    {
+        return $this->getUrl('sales/order/view', ['order_id' => $orderId]);
+    }
+
     public function getProductMetrics(): array
     {
         return [

@@ -50,6 +50,59 @@ class OrderMetricsCalculator
         }
     }
 
+    public function getIncompleteOrdersDetails(int $limit = 50): array
+    {
+        try {
+            $connection = $this->resourceConnection->getConnection();
+            $orderTable = $this->resourceConnection->getTableName('sales_order');
+
+            $select = $connection->select()
+                ->from(['o' => $orderTable], [
+                    'entity_id',
+                    'increment_id',
+                    'status',
+                    'state',
+                    'created_at',
+                    'updated_at',
+                    'customer_email',
+                    'customer_firstname',
+                    'customer_lastname',
+                    'grand_total',
+                    'base_currency_code',
+                ])
+                ->where('o.status IN (?)', ['pending', 'processing', 'holded', 'payment_review'])
+                ->order('o.created_at DESC')
+                ->limit(max(1, $limit));
+
+            $rows = $connection->fetchAll($select);
+            $orders = [];
+
+            foreach ($rows as $row) {
+                $firstName = trim((string)($row['customer_firstname'] ?? ''));
+                $lastName = trim((string)($row['customer_lastname'] ?? ''));
+                $customerName = trim($firstName . ' ' . $lastName);
+
+                $orders[] = [
+                    'entity_id' => (int)($row['entity_id'] ?? 0),
+                    'increment_id' => (string)($row['increment_id'] ?? ''),
+                    'status' => (string)($row['status'] ?? ''),
+                    'state' => (string)($row['state'] ?? ''),
+                    'created_at' => (string)($row['created_at'] ?? ''),
+                    'updated_at' => (string)($row['updated_at'] ?? ''),
+                    'customer_name' => $customerName !== '' ? $customerName : (string)__('Guest'),
+                    'customer_email' => (string)($row['customer_email'] ?? ''),
+                    'grand_total' => (float)($row['grand_total'] ?? 0),
+                    'base_currency_code' => (string)($row['base_currency_code'] ?? ''),
+                ];
+            }
+
+            return $orders;
+        } catch (\Throwable $e) {
+            $this->logger->error('HexaSyncMetrics Order getIncompleteOrdersDetails: ' . $e->getMessage());
+            return [];
+        }
+    }
+
     public function getUnsyncedOrdersCount(): int
     {
         try {
