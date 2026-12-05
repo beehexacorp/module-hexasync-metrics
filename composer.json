@@ -1,5 +1,5 @@
 {
-    "name": "beehexacorp/module-hexasync-metrics",
+    "name": "beehexa/module-hexasync-metrics",
     "description": "HexaSync Metrics Dashboard - Monitor system health and sync issues",
     "homepage": "https://www.beehexa.com/resources/open-source/magento-hexasync/",
     "type": "magento2-module",
