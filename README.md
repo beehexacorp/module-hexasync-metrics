@@ -95,3 +95,13 @@ Daily cron schedule: `05:00` every day (`etc/crontab.xml`)
 php bin/magento cache:clean
 php bin/magento setup:di:compile
 ```
+
+## License
+
+Released under the [MIT License](LICENSE).
+
+---
+
+## About and contact
+
+Developed by [Beehexa](https://www.beehexa.com/). Questions and feedback: [hello@beehexa.com](mailto:hello@beehexa.com).
