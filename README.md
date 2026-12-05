@@ -1,107 +1,76 @@
-# Beehexa_HexaSyncMetrics
+# HexaSync Metrics — Magento 2 health dashboard
 
-Admin dashboard and report pages for system health and HexaSync status.
+[![Latest Stable Version](https://img.shields.io/packagist/v/beehexacorp/module-hexasync-metrics.svg)](https://packagist.org/packages/beehexacorp/module-hexasync-metrics)
+[![Total Downloads](https://img.shields.io/packagist/dt/beehexacorp/module-hexasync-metrics.svg)](https://packagist.org/packages/beehexacorp/module-hexasync-metrics)
+[![PHP Version](https://img.shields.io/packagist/php-v/beehexacorp/module-hexasync-metrics.svg)](https://packagist.org/packages/beehexacorp/module-hexasync-metrics)
+[![License](https://img.shields.io/packagist/l/beehexacorp/module-hexasync-metrics.svg)](https://github.com/beehexacorp/module-hexasync-metrics/blob/master/LICENSE)
 
-## Calculator structure
+Admin dashboard and report pages that surface **Magento 2 + HexaSync** system health at a glance — order, product and
+sync metrics with color thresholds, trend badges, sparklines and daily snapshots. Catch sync failures and data issues
+before they hurt the store.
 
-- `Model/Calculator/OrderMetricsCalculator.php`
-  - Order-related metrics.
-- `Model/Calculator/ProductMetricsCalculator.php`
-  - Product/inventory/pricing metrics.
-- `Model/Calculator/SyncMetricsCalculator.php`
-  - Sync diagnostics from `beehexa_hexasync_log`.
-- `Model/MetricsCalculator.php`
-  - Backward-compatible facade that delegates to the calculators above.
+> _(Add a dashboard screenshot here — `docs/dashboard.png` — strongly recommended for Packagist/GitHub trust.)_
 
-## Dashboard enhancements
+- **Website:** https://www.beehexa.com/
+- **Docs:** https://www.beehexa.com/resources/open-source/magento-hexasync/
 
-- **Threshold color states** per metric card: `ok` (green), `warning` (orange), `critical` (red).
-- **Drill-down links** from cards to anchored report sections.
-- **Trend badges** for `7d` and `30d` change on each card.
-- **Trend direction indicators**: ↑ increasing (red), ↓ decreasing (green), → no change (gray).
-- **Mini sparkline bars** (normalized 30-day trend visualization).
-- **Daily snapshot persistence** table: `beehexa_hexasync_metric_snapshot`.
-- **Daily cron snapshot capture** + automatic retention cleanup (400 days).
+## Requirements
 
-## Threshold configuration
+| | Supported |
+|---|---|
+| Magento | 2.4 (`magento/framework >= 102`) |
+| PHP | 8.1 – 8.3 |
+| Pairs with | [`beehexacorp/module-hexasync`](https://packagist.org/packages/beehexacorp/module-hexasync) (reads `beehexa_hexasync_log`) |
 
-**Admin path:** `Stores > Configuration > General > HexaSync Metrics > Dashboard Thresholds`
+## Highlights
 
-**Scopes:**
-- Default (global)
-- Website (per website override)
-- Store (disabled to avoid clutter)
+- **Threshold color states** per card: ok (green), warning (orange), critical (red).
+- **Trend badges** (7d / 30d) with direction indicators and **sparklines**.
+- **Daily snapshot persistence** (`beehexa_hexasync_metric_snapshot`) with 400-day retention.
+- **Drill-down links** from cards to report sections.
 
-All metrics have separate `warn` and `critical` thresholds.
+## Metrics
 
-## Included metrics
+- **Orders** — not completed, not synced, completed older than 3 months.
+- **Products** — negative qty, duplicate SKU, negative price, oversold risk.
+- **Sync** (`beehexa_hexasync_log`) — errors (24h), pending/failed tasks, retries > 3, success rate, stale pending (2h/24h),
+  log volume, status breakdown, top error messages / failed profiles / action types / task names, retry distribution.
 
-### Orders
-- Orders not completed
-- Orders not synced
-- Orders not completed older than 3 months
+## Admin pages
 
-### Products
-- Products with negative qty
-- Products with duplicate SKU
-- Products with negative price
-- Products with oversold risk
+`HexaSync Metrics > Dashboard | Order Reports | Product Reports | Sync Reports`
 
-### Sync (`beehexa_hexasync_log`)
-- Errors in last 24h
-- Pending / failed tasks
-- Tasks with retry > 3
-- Success rate
-- Pending tasks older than 2h and 24h
-- Log volume in last 24h
-- Missing task ID logs in last 24h
-- Task status breakdown
-- Top error messages
-- Top failed profiles
-- Top failed action types
-- Top failed task names
-- Retry distribution (0, 1-2, 3-5, 6+)
-- Recent failed tasks
+Thresholds: `Stores > Configuration > General > HexaSync Metrics > Dashboard Thresholds` (Default / Website scope).
 
-## Admin paths
-
-- `HexaSync Metrics > Dashboard`
-- `HexaSync Metrics > Order Reports`
-- `HexaSync Metrics > Product Reports`
-- `HexaSync Metrics > Sync Reports`
-
-## Install and enable
+## Installation
 
 ```bash
+composer require beehexacorp/module-hexasync-metrics
 php bin/magento module:enable Beehexa_HexaSyncMetrics
 php bin/magento setup:upgrade
 php bin/magento cache:flush
 ```
 
-## Snapshot operations
-
-Manual capture command:
+## Snapshots
 
 ```bash
+# Manual capture
 php bin/magento beehexa:metrics:snapshot:capture
 php bin/magento beehexa:metrics:snapshot:capture --date=2026-04-20
 ```
 
-Daily cron schedule: `05:00` every day (`etc/crontab.xml`)
+Daily cron runs at `05:00` (`etc/crontab.xml`).
 
-## Quick verification
+## More from Beehexa
 
-```bash
-php bin/magento cache:clean
-php bin/magento setup:di:compile
-```
+| Module | Purpose |
+|---|---|
+| [beehexacorp/module-hexasync](https://github.com/beehexacorp/magento-hexasync) | Connect Magento 2 to the HexaSync platform |
+| [beehexacorp/magento-base](https://github.com/beehexacorp/magento-base) | Shared foundation |
+| [beehexacorp/module-webhook](https://github.com/beehexacorp/magento2-webhook) | Push Magento events to any webhook endpoint |
+
+Part of [Beehexa's open-source work](https://www.beehexa.com/resources/open-source/magento-hexasync/).
 
 ## License
 
-Released under the [MIT License](LICENSE).
-
----
-
-## About and contact
-
-Developed by [Beehexa](https://www.beehexa.com/). Questions and feedback: [hello@beehexa.com](mailto:hello@beehexa.com).
+[MIT](LICENSE)

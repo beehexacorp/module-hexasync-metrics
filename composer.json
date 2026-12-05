@@ -1,10 +1,23 @@
 {
     "name": "beehexacorp/module-hexasync-metrics",
-    "description": "HexaSync Metrics Dashboard - Monitor system health and sync issues",
+    "description": "Admin dashboard and reports for Magento 2 + HexaSync health - order, product and sync metrics with color thresholds, 7d/30d trend badges, sparklines and daily snapshots. Spot sync failures and data issues at a glance.",
     "homepage": "https://www.beehexa.com/resources/open-source/magento-hexasync/",
     "type": "magento2-module",
     "version": "1.1.1",
     "license": "MIT",
+    "keywords": [
+        "magento2-module",
+        "magento2",
+        "magento",
+        "hexasync",
+        "beehexa",
+        "dashboard",
+        "monitoring",
+        "metrics",
+        "health-check",
+        "sync-monitoring",
+        "admin"
+    ],
     "require": {
         "php": "~8.1 || ~8.2 || ~8.3",
         "magento/framework": ">=102"
