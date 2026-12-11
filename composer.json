@@ -1,5 +1,5 @@
 {
-    "name": "beehexacorp/module-hexasync-metrics",
+    "name": "beehexa/module-hexasync-metrics",
     "description": "Magento 2 admin dashboard and reports for HexaSync sync health: order, product and sync metrics with thresholds, trends and daily snapshots.",
     "homepage": "https://www.beehexa.com/resources/open-source/module-hexasync-metrics/",
     "type": "magento2-module",
