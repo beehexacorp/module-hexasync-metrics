@@ -1,9 +1,9 @@
 # HexaSync Metrics — Magento 2 health dashboard
 
-[![Latest Stable Version](https://img.shields.io/packagist/v/beehexacorp/module-hexasync-metrics.svg)](https://packagist.org/packages/beehexacorp/module-hexasync-metrics)
-[![Total Downloads](https://img.shields.io/packagist/dt/beehexacorp/module-hexasync-metrics.svg)](https://packagist.org/packages/beehexacorp/module-hexasync-metrics)
-[![PHP Version](https://img.shields.io/packagist/php-v/beehexacorp/module-hexasync-metrics.svg)](https://packagist.org/packages/beehexacorp/module-hexasync-metrics)
-[![License](https://img.shields.io/packagist/l/beehexacorp/module-hexasync-metrics.svg)](https://github.com/beehexacorp/module-hexasync-metrics/blob/master/LICENSE)
+[![Latest Stable Version](https://img.shields.io/packagist/v/beehexa/module-hexasync-metrics.svg)](https://packagist.org/packages/beehexa/module-hexasync-metrics)
+[![Total Downloads](https://img.shields.io/packagist/dt/beehexa/module-hexasync-metrics.svg)](https://packagist.org/packages/beehexa/module-hexasync-metrics)
+[![PHP Version](https://img.shields.io/packagist/php-v/beehexa/module-hexasync-metrics.svg)](https://packagist.org/packages/beehexa/module-hexasync-metrics)
+[![License](https://img.shields.io/packagist/l/beehexa/module-hexasync-metrics.svg)](https://github.com/beehexacorp/module-hexasync-metrics/blob/master/LICENSE)
 
 Admin dashboard and report pages that surface **Magento 2 + HexaSync** system health at a glance — order, product and
 sync metrics with color thresholds, trend badges, sparklines and daily snapshots. Catch sync failures and data issues
@@ -18,7 +18,7 @@ before they hurt the store.
 |---|---|
 | Magento | 2.4 (`magento/framework >= 102`) |
 | PHP | 8.1 – 8.3 |
-| Pairs with | [`beehexacorp/module-hexasync`](https://packagist.org/packages/beehexacorp/module-hexasync) (reads `beehexa_hexasync_log`) |
+| Pairs with | [`beehexa/module-hexasync`](https://packagist.org/packages/beehexa/module-hexasync) (reads `beehexa_hexasync_log`) |
 
 ## Highlights
 
@@ -43,7 +43,7 @@ Thresholds: `Stores > Configuration > General > HexaSync Metrics > Dashboard Thr
 ## Installation
 
 ```bash
-composer require beehexacorp/module-hexasync-metrics
+composer require beehexa/module-hexasync-metrics
 php bin/magento module:enable Beehexa_HexaSyncMetrics
 php bin/magento setup:upgrade
 php bin/magento cache:flush
@@ -63,9 +63,9 @@ Daily cron runs at `05:00` (`etc/crontab.xml`).
 
 | Module | Purpose |
 |---|---|
-| [beehexacorp/module-hexasync](https://github.com/beehexacorp/magento-hexasync) | Connect Magento 2 to the HexaSync platform |
-| [beehexacorp/magento-base](https://github.com/beehexacorp/magento-base) | Shared foundation |
-| [beehexacorp/module-webhook](https://github.com/beehexacorp/magento2-webhook) | Push Magento events to any webhook endpoint |
+| [beehexa/module-hexasync](https://github.com/beehexacorp/magento-hexasync) | Connect Magento 2 to the HexaSync platform |
+| [beehexa/magento-base](https://github.com/beehexacorp/magento-base) | Shared foundation |
+| [beehexa/module-webhook](https://github.com/beehexacorp/magento2-webhook) | Push Magento events to any webhook endpoint |
 
 Part of [Beehexa's open-source work](https://www.beehexa.com/resources/open-source/module-hexasync-metrics/).
 
