@@ -9,10 +9,8 @@ Admin dashboard and report pages that surface **Magento 2 + HexaSync** system he
 sync metrics with color thresholds, trend badges, sparklines and daily snapshots. Catch sync failures and data issues
 before they hurt the store.
 
-> _(Add a dashboard screenshot here — `docs/dashboard.png` — strongly recommended for Packagist/GitHub trust.)_
-
 - **Website:** https://www.beehexa.com/
-- **Docs:** https://www.beehexa.com/resources/open-source/magento-hexasync/
+- **Docs:** https://www.beehexa.com/resources/open-source/module-hexasync-metrics/
 
 ## Requirements
 
@@ -69,7 +67,7 @@ Daily cron runs at `05:00` (`etc/crontab.xml`).
 | [beehexa/magento-base](https://github.com/beehexacorp/magento-base) | Shared foundation |
 | [beehexa/module-webhook](https://github.com/beehexacorp/magento2-webhook) | Push Magento events to any webhook endpoint |
 
-Part of [Beehexa's open-source work](https://www.beehexa.com/resources/open-source/magento-hexasync/).
+Part of [Beehexa's open-source work](https://www.beehexa.com/resources/open-source/module-hexasync-metrics/).
 
 ## License
 
